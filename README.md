@@ -61,7 +61,7 @@ Departmental groups: `SG_Finance`, `SG_HR`, `SG_IT`, `SG_Operations`, and `SG_Sa
 
 ## Validation and test results
 
-The following outcomes are based on my interactive lab tests. Add screenshots of the actual results when publishing the repository.
+The following outcomes are based on my interactive lab tests. Selected results are documented in the screenshots below. Password-reset and account disable/enable tests were completed during the lab but are not pictured.
 
 | Test | Result |
 | --- | --- |
@@ -127,17 +127,63 @@ gpresult /r /scope user
 control.exe
 ```
 
-## Screenshot evidence to add
+## Screenshot evidence
 
-- Proxmox VM inventory and isolated bridge configuration
-- Active Directory OU structure and departmental groups
-- DHCP scope and PC01 lease
-- PC01 domain membership
-- HR GPO configuration and applied policy
-- HR folder access success and IT access denied
-- Disabled account login failure and successful login after restoration
+Screenshots are from the actual lab. They have been cropped for readability, and home-network addresses and device identifiers have been masked for privacy. The validation results remain visible.
 
-Review screenshots before publishing: remove passwords, keys, personally identifying details, public addresses, and unnecessary host-management details. Use only fictional accounts and test files.
+### Infrastructure and network
+
+**Proxmox VM inventory — DC01 and PC01 running on pve01.**
+
+![Proxmox VM inventory — DC01 and PC01 running on pve01.](screenshots/01-proxmox-vm-inventory.png)
+
+**Proxmox networking — vmbr1 is the isolated lab bridge, separate from host management on vmbr0.**
+
+![Proxmox networking — vmbr1 is the isolated lab bridge, separate from host management on vmbr0.](screenshots/02-isolated-network-bridge.png)
+
+### Identity and directory services
+
+**Active Directory Users and Computers — corp.example.test domain console (tree collapsed; OU hierarchy is documented above).**
+
+![Active Directory Users and Computers — corp.example.test domain console (tree collapsed; OU hierarchy is documented above).](screenshots/03-active-directory-domain.png)
+
+**PowerShell confirms 100 simulated accounts and five departmental security groups.**
+
+![PowerShell confirms 100 simulated accounts and five departmental security groups.](screenshots/04-employee-count-and-security-groups.png)
+
+### DHCP and workstation configuration
+
+**Active DHCP scope and PC01 lease at 192.168.50.100.**
+
+![Active DHCP scope and PC01 lease at 192.168.50.100.](screenshots/05-dhcp-scope-and-lease.png)
+
+**PC01 receives its IPv4 address and DNS server from DC01; the isolated LAN has no default gateway.**
+
+![PC01 receives its IPv4 address and DNS server from DC01; the isolated LAN has no default gateway.](screenshots/06-pc01-ip-configuration.png)
+
+### Group Policy targeting
+
+**HR user policy results show HR-Restrict-ControlPanel applied and SG_HR membership.**
+
+![HR user policy results show HR-Restrict-ControlPanel applied and SG_HR membership.](screenshots/07-hr-group-policy-applied.png)
+
+**IT user policy results show SG_IT membership without the HR restriction.**
+
+![IT user policy results show SG_IT membership without the HR restriction.](screenshots/08-it-group-policy-not-applied.png)
+
+### File permissions and access validation
+
+**SMB permissions grant Domain Admins Full and SG_HR Change; NTFS permissions grant SG_HR Modify.**
+
+![SMB permissions grant Domain Admins Full and SG_HR Change; NTFS permissions grant SG_HR Modify.](screenshots/09-smb-and-ntfs-permissions.png)
+
+**HR user successfully creates a test document in the HR network share.**
+
+![HR user successfully creates a test document in the HR network share.](screenshots/10-hr-shared-folder-access.png)
+
+**IT01 is authenticated to TECHCORP, PC01 is domain-joined, and the HR share returns Access is denied.**
+
+![IT01 is authenticated to TECHCORP, PC01 is domain-joined, and the HR share returns Access is denied.](screenshots/11-it-access-denied-and-domain-membership.png)
 
 ## Security and design limitations
 
